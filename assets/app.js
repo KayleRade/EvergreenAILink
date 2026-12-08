@@ -1,5 +1,5 @@
 const config = window.EVERGREEN_CONFIG || {};
-const BOOKING_URL = "https://calendar.app.google/6oECkQT9oewUMVHs8";
+const BOOKING_URL = "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ18BNQxQOdkxWuft-YovXFDpgrc3dfXZwYN7f-dNtggtzy5rFoOIsK32V0godREB33Xol1RgGsX";
 
 const fallbackServices = [
   {
