@@ -1,5 +1,5 @@
 window.EVERGREEN_CONFIG = {
-  bookingUrl: "https://calendar.app.google/6oECkQT9oewUMVHs8",
+  bookingUrl: "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ18BNQxQOdkxWuft-YovXFDpgrc3dfXZwYN7f-dNtggtzy5rFoOIsK32V0godREB33Xol1RgGsX",
   n8n: {
     intakeWebhookUrl: "https://n8n.srv1218594.hstgr.cloud/form/92cda703-6db6-4c82-a7ca-d7d5d265ca79",
     embedUrl: "https://n8n.srv1218594.hstgr.cloud/form/92cda703-6db6-4c82-a7ca-d7d5d265ca79",
