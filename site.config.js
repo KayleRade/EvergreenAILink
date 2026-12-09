@@ -6,8 +6,8 @@ window.EVERGREEN_CONFIG = {
     setupEmbedUrl: "https://n8n.srv1218594.hstgr.cloud/form/ac03bc11-416a-4ac5-a997-d47fdb1471c1"
   },
   supabase: {
-    url: "",
-    anonKey: ""
+    url: "https://qsagoogzdxbydhiczcmj.supabase.co",
+    anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFzYWdvb2d6ZHhieWRoaWN6Y21qIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc5MjEzMjQsImV4cCI6MjA5MzQ5NzMyNH0.2HJomAkVYlj6OnAexRr1wt2T8nlPFz6JaivlxT783BA"
   },
   stripe: {
     starterSetupCheckoutUrl: "",
