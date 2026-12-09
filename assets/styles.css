@@ -92,6 +92,16 @@ a {
   flex-shrink: 0;
 }
 
+/* Header Book Call: small, inline, top-right — never a full-width row */
+.nav-cta {
+  margin-left: auto;
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
 .button,
 button {
   min-height: 46px;
@@ -811,13 +821,20 @@ textarea {
 
 @media (max-width: 860px) {
   .nav {
-    align-items: flex-start;
-    flex-direction: column;
-    padding: 16px 0;
+    align-items: center;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 12px 0;
+    gap: 10px 16px;
+  }
+
+  .brand-logo {
+    width: 170px;
   }
 
   .nav-links {
     width: 100%;
+    order: 3;
     flex-wrap: wrap;
     overflow-x: auto;
     padding-bottom: 4px;
@@ -877,13 +894,19 @@ textarea {
   }
 
   .brand-logo {
-    width: 180px;
+    width: 160px;
   }
 
-  /* Header Book a Call: full-width row on phones, one line, never squeezed */
+  /* Header Book Call stays small and inline at the top right on phones */
+  .site-header .nav-cta {
+    width: auto;
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 0.85rem;
+  }
+
   .nav-links .button {
-    width: 100%;
-    order: 10;
+    width: auto;
   }
 
   .footer-card {
