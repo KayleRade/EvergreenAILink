@@ -16,7 +16,29 @@
     transcript: []
   };
 
-  function el(tag, cls, text) {
+  // Security: visitors may type up to 1,000 characters — letters, numbers,
+  // punctuation, spaces, accents, emoji, and symbols are all allowed.
+  // BLOCKED (stripped before anything is shown or saved), because they let
+  // someone inject code into the page or the database:
+  //   < and >  — angle brackets, so no one can open an HTML tag
+  //   <script, javascript:, data:text/html, on...= (onclick, onerror, …)
+  //   — these only work with < > or quotes forming a tag, so stripping
+  //   < > already breaks them; they are also matched and removed here
+  //   control characters (\x00–\x1F except tab/newline) and null bytes
+  // User messages are also rendered with textContent (never innerHTML),
+  // and leads are sent to Supabase as JSON, so typed text can never
+  // run as code on the site.
+  var MAX_CHARS = 1000;
+  function sanitizeText(text) {
+    return (text || "")
+      .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, "")
+      .replace(/<\s*script/gi, "")
+      .replace(/javascript\s*:/gi, "")
+      .replace(/data\s*:\s*text\/html/gi, "")
+      .replace(/on\w+\s*=/gi, "")
+      .replace(/[<>]/g, "")
+      .slice(0, MAX_CHARS);
+  }
     var n = document.createElement(tag);
     if (cls) n.className = cls;
     if (text != null) n.textContent = text;
@@ -140,11 +162,11 @@
   function saveLead() {
     var sb = config.supabase || {};
     var payload = {
-      name: state.lead.name,
-      business_name: state.lead.business_name || null,
-      email: state.lead.email || null,
-      phone: state.lead.phone || null,
-      need: state.lead.need,
+      name: sanitizeText(state.lead.name),
+      business_name: sanitizeText(state.lead.business_name) || null,
+      email: sanitizeText(state.lead.email) || null,
+      phone: sanitizeText(state.lead.phone) || null,
+      need: sanitizeText(state.lead.need),
       transcript: state.transcript,
       source: "homepage chat"
     };
@@ -173,6 +195,8 @@
   }
 
   function handleUser(text) {
+    text = sanitizeText(text);
+    if (!text.trim()) return;
     addMsg(text, "user");
     if (state.leadStep && state.leadStep !== "saving") {
       handleLeadStep(text);
@@ -223,9 +247,15 @@
     input.type = "text";
     input.placeholder = "Type your question…";
     input.setAttribute("aria-label", "Type your question");
+    input.setAttribute("maxlength", "1000");
+    var counter = el("div", "eg-chat-counter", "0 / 1000");
+    input.addEventListener("input", function () {
+      counter.textContent = input.value.length + " / 1000";
+    });
     var send = el("button", "eg-chat-send", "Send");
     send.type = "submit";
     form.appendChild(input);
+    form.appendChild(counter);
     form.appendChild(send);
     form.addEventListener("submit", function (e) {
       e.preventDefault();
