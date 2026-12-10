@@ -39,6 +39,8 @@
       .replace(/[<>]/g, "")
       .slice(0, MAX_CHARS);
   }
+
+  function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
     if (text != null) n.textContent = text;
