@@ -244,12 +244,14 @@
     btn.innerHTML = '<span class="eg-chat-hello">Hi! Questions? Chat with us</span>' +
       '<svg class="eg-mascot" viewBox="0 0 64 64" aria-hidden="true">' +
       '<circle cx="32" cy="32" r="30" fill="#0b3d2e"/>' +
-      '<circle cx="32" cy="24" r="9" fill="#a5d6a7"/>' +
-      '<path d="M18 52 Q32 36 46 52 L46 58 L18 58 Z" fill="#a5d6a7"/>' +
-      '<g class="eg-wave-arm"><path d="M44 40 L54 28" stroke="#a5d6a7" stroke-width="5" stroke-linecap="round"/>' +
-      '<circle cx="55" cy="26" r="4" fill="#a5d6a7"/></g>' +
-      '<circle cx="29" cy="23" r="1.6" fill="#0b3d2e"/><circle cx="35" cy="23" r="1.6" fill="#0b3d2e"/>' +
-      '<path d="M29 28 Q32 31 35 28" stroke="#0b3d2e" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
+      '<path d="M13 64 Q13 44 32 42 Q51 44 51 64 Z" fill="#a5d6a7"/>' +
+      '<path d="M18 50 L12 60" stroke="#a5d6a7" stroke-width="6" stroke-linecap="round"/>' +
+      '<g class="eg-wave-arm"><path d="M46 48 L57 32" stroke="#a5d6a7" stroke-width="6" stroke-linecap="round"/>' +
+      '<circle cx="58" cy="29" r="5" fill="#ffe0b2"/></g>' +
+      '<circle cx="32" cy="22" r="10" fill="#ffe0b2"/>' +
+      '<path d="M22 21 Q21 11 32 11 Q43 11 42 21 Q39 15 32 15 Q25 15 22 21 Z" fill="#0b3d2e"/>' +
+      '<circle cx="28.5" cy="22" r="1.6" fill="#0b3d2e"/><circle cx="35.5" cy="22" r="1.6" fill="#0b3d2e"/>' +
+      '<path d="M29 27 Q32 30 35 27" stroke="#0b3d2e" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
       '</svg>';
     btn.addEventListener("click", function () { toggle(); });
     widget.appendChild(btn);
