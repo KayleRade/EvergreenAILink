@@ -264,6 +264,7 @@
       var v = input.value.trim();
       if (!v) return;
       input.value = "";
+      counter.textContent = "0 / 1000";
       handleUser(v);
     });
     panel.appendChild(form);
